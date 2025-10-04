@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thực hành Chương 1 - HTML5 cơ bản (bản chuẩn hiện đại)</title>
+  <!-- <link rel="stylesheet" href="sheet1.css"> -->
+
+  <style>
+    :root {
+      --brand-1: #117a2e;
+      --brand-2: #1d7e2f;
+      --ink: #111;
+      --muted: #666;
+      --rule: #e5e7eb;
+      --card: #fff;
+      --note-bg: #fff8db;
+      --note-bd: #ffe58f;
+      --border: #d9d9d9;
+    }
+
+    html, body { height: 100%; }
+    body { font-family: Arial, Helvetica, sans-serif; color: var(--ink); background: #fff; margin: 0; }
+    main { max-width: 960px; margin: 0 auto; padding: 24px 16px 72px; }
+
+    h1 { text-align: center; color: var(--brand-1); margin: 8px 0 12px; }
+    h2 { color: var(--brand-2); margin: 16px 0 10px; }
+
+    .note { background: var(--note-bg); border: 1px solid var(--note-bd); padding: 10px 12px; border-radius: 8px; }
+    .small { font-size: 13px; color: #444; }
+    .caption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+
+    .rule { height: 1px; background: var(--rule); margin: 20px 0; }
+    .section { border: 1px dashed #cfcfcf; padding: 16px; border-radius: 8px; background: var(--card); }
+    .section + .section { margin-top: 16px; }
+
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #888; padding: 8px 10px; }
+    caption { caption-side: top; padding: 6px; font-weight: bold; }
+    thead th { background: #f5f6f7; }
+    .tc { text-align: center; }
+
+    .hr-demo { height: 4px; width: 50%; margin: 12px auto; background: linear-gradient(90deg, #ccc, #999, #ccc); border: 0; border-radius: 2px; }
+
+    /* Link states */
+    a:link { color: blue; }
+    a:visited { color: purple; }
+    a:hover { color: red; text-decoration: underline; }
+    a:active { color: green; }
+
+    /* Marquee CSS */
+    .ticker { overflow: hidden; white-space: nowrap; border: 1px solid var(--border); border-radius: 6px; background: #fafafa; }
+    .ticker__track { display: inline-block; padding: 8px 0; animation: slideLeft 10s linear infinite; }
+    @keyframes slideLeft { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+
+    /* Background demo (đổi ảnh trong url theo file của bạn) */
+    .bg-demo {
+      background-image: url('anh.jpg');
+      background-repeat: repeat-x;
+      background-size: 100px auto; /* thu nhỏ ảnh lặp */
+      height: 150px;
+      border: 1px solid #ddd;
+    }
+
+    .demo-green { color: green; }
+    .ls-circle { list-style: circle; }
+    .ls-disc   { list-style: disc; }
+    .ls-square { list-style: square; }
+    .ls-roman  { list-style: upper-roman; }
+
+    .form-actions { display: flex; gap: 8px; justify-content: flex-end; }
+    figure { margin: 0; }
+    figure + .caption { margin-top: 6px; }
+    code { background: #f4f6f8; padding: 1px 4px; border-radius: 4px; }
+    pre { background: #f4f6f8; padding: 10px; border-radius: 6px; overflow: auto; }
+
+    /* Ticker mượt */
+    .ticker{ overflow:hidden; white-space:nowrap; border:1px solid #d9d9d9; border-radius:6px; background:#fafafa; }
+    .ticker__track{ display:inline-block; padding:8px 0; padding-left:100%; will-change: transform; animation: ticker-scroll 18s linear infinite; }
+    @keyframes ticker-scroll{ 0%{transform:translateX(0);} 100%{transform:translateX(-100%);} }
+    @media (prefers-reduced-motion: reduce){ .ticker__track{ animation:none; } }
+
+    /* ====== LOGIN ====== */
+    .auth-card{max-width:720px;margin:0 auto;}
+    .login-grid{
+      display:grid;
+      grid-template-columns:180px 420px;
+      gap:12px 16px;
+      align-items:center;
+    }
+    .login-grid label{justify-self:end;font-weight:600;}
+    .login-grid input{width:100%;padding:8px;box-sizing:border-box;}
+    .forgot{
+      grid-column:2/3;justify-self:end;margin-top:-4px;font-size:14px;
+      color:blue;cursor:pointer;text-decoration:underline;
+    }
+    .forgot:hover{color:red;}
+    .forgot:active{color:green;}
+    .form-actions.center{display:flex;justify-content:center;gap:28px;margin-top:14px;}
+    .form-actions.center button{padding:8px 18px;}
+
+    /* ====== SURVEY ====== */
+    .survey-form{max-width:720px;margin:0 auto;}
+    .survey-grid{
+      display:grid;
+      grid-template-columns:180px 1fr;
+      gap:12px 16px;
+      align-items:start;
+    }
+    .survey-grid label{justify-self:end;font-weight:600;}
+    .survey-grid input[type="text"],
+    .survey-grid input[type="date"],
+    .survey-grid select,
+    .survey-grid textarea{width:100%;padding:8px;box-sizing:border-box;}
+    .inline-options label{margin-left:6px;margin-right:18px;}
+    .survey-actions{display:flex;justify-content:center;gap:28px;margin-top:16px;}
+    .survey-actions button{padding:8px 18px;border:1px solid #444;background:#e0e0e0;cursor:pointer;}
+    .survey-actions button:hover{background:#cfd8dc;}
+    .hobbies > div{ margin-bottom:6px; }
+
+    /* Watermark chìm cố định cuối màn hình */
+    .watermark{
+      position: fixed;
+      bottom: 6px; left: 0; right: 0;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(0,0,0,0.4);
+      font-style: italic;
+      pointer-events: none; /* tránh tương tác */
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>THỰC HÀNH HTML5 - CHƯƠNG 1</h1>
+
+    <p class="note small">
+      Họ và tên: Lê Văn Thiên<br>
+      MSV: 23103200021<br>
+      Lớp: DHMT17A1CL<br>
+      Email: <a href="mailto:levanthien.dev@gmail.com">levanthien.dev@gmail.com</a>
+    </p>
+
+    <div class="rule"></div>
+
+    <!-- 1) Văn bản -->
+    <h2>1) Định dạng văn bản &amp; tiêu đề</h2>
+    <section class="section" aria-labelledby="sec-1">
+      <div id="sec-1">
+        <p><b>Đậm</b>, <strong>Strong</strong></p>
+        <p><i>Nghiêng</i>, <em>Emphasis</em></p>
+        <p><u>Gạch chân</u></p>
+        <p><del>Gạch ngang (del)</del> &nbsp; <strike>Gạch ngang (strike – thẻ cũ)</strike></p>
+        <p>Chỉ số trên: x<sup>2</sup> &nbsp; Chỉ số dưới: H<sub>2</sub>O</p>
+        <p><big>Chữ to (big – thẻ cũ)</big> &nbsp; <small>Chữ nhỏ (small)</small></p>
+        <p>Đánh dấu nội dung bằng <mark>thẻ mark</mark></p>
+
+        <h3>Ký tự đặc biệt (HTML Entities)</h3>
+        <p>Dấu bé hơn: &lt; (hoặc &#60;)</p>
+        <p>Dấu cách cứng (non-breaking space): &nbsp; (hoặc &#160;)</p>
+        <p>Ví dụ khác: © &copy; • ® &reg; • ™ &trade; • &amp; &amp;amp;</p>
+        <pre class="small">Dạng tên: &tên; ví dụ: &lt; &nbsp; &copy;
+Dạng số: &#số; ví dụ: &#60; &#160; &#169;</pre>
+
+      <h1>Tiêu đề H1</h1>
+      <h2>Tiêu đề H2</h2>
+      <h3>Tiêu đề H3</h3>
+      <h4>Tiêu đề H4</h4>
+      <h5>Tiêu đề H5</h5>
+      <h6>Tiêu đề H6</h6>
+      <p>Đây là đoạn văn bản. <br> Dòng tiếp theo sau thẻ <code>&lt;br&gt;</code>.</p>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 2) Hình ảnh, âm thanh, video -->
+    <h2>2) Hình ảnh, âm thanh, video</h2>
+    <section class="section" aria-labelledby="sec-2">
+      <div id="sec-2">
+        <h3>Hình ảnh với &lt;figure&gt; &amp; &lt;figcaption&gt;</h3>
+        <figure>
+          <img src="anh.jpg" alt="Ảnh minh họa" class="img-demo">
+        </figure>
+
+        <style>
+          .img-demo {
+            max-width: 400px;  /* Giới hạn chiều rộng tối đa */
+            width: 100%;       /* Co dãn theo khung cha */
+            height: auto;      /* Giữ tỉ lệ gốc */
+            display: block;
+            margin: 0 auto;    /* Căn giữa */
+            border: 1px solid #999;
+            border-radius: 6px;
+          }
+        </style>
+
+
+        <h3>Âm thanh &lt;audio&gt;</h3>
+        <figure>
+          <audio controls>
+            <source src="nhac.m4a" type="audio/mp4">
+            Trình duyệt của bạn không hỗ trợ phát file âm thanh <code>nhac.m4a</code>.
+          </audio>
+        </figure>
+
+        <h3>Video &lt;video&gt;</h3>
+        <figure>
+          <video class="video-demo" controls>
+            <source src="video.mp4" type="video/mp4">
+            Trình duyệt của bạn không hỗ trợ phát video <code>video.mp4</code>.
+          </video>
+        </figure>
+
+        <style>
+          .video-demo {
+            max-width: 480px;   /* Giới hạn chiều rộng tối đa */
+            width: 100%;        /* Co dãn theo khung cha */
+            height: auto;       /* Giữ nguyên tỉ lệ gốc */
+            display: block;
+            margin: 0 auto;     /* Căn giữa */
+            border: 1px solid #999;
+            border-radius: 6px;
+          }
+        </style>
+
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 3) Danh sách -->
+    <h2>3) Danh sách (OL/UL/DL)</h2>
+    <section class="section" aria-labelledby="sec-3">
+      <div id="sec-3">
+        <h3>OL (có thứ tự)</h3>
+        <ol type="I" start="2">
+          <li>Mùa Xuân</li><li>Mùa Hạ</li><li>Mùa Thu</li><li>Mùa Đông</li>
+        </ol>
+
+        <h3>OL (đếm ngược với thuộc tính reversed)</h3>
+        <ol type="A" start="5" reversed>
+          <li>Mục A5</li><li>Mục A4</li><li>Mục A3</li>
+        </ol>
+        <div class="caption small">Thuộc tính <code>reversed</code> cho phép đánh số giảm dần, kết hợp được với <code>type</code> và <code>start</code>.</div>
+
+        <h3>UL (không thứ tự)</h3>
+        <ul class="ls-circle">
+          <li>Miền Bắc</li><li>Miền Trung</li><li>Miền Nam</li>
+        </ul>
+
+        <h3>DL (Description List)</h3>
+        <dl>
+          <dt>HTML</dt><dd>Ngôn ngữ đánh dấu để cấu trúc nội dung trang web.</dd>
+          <dt>CSS</dt><dd>Ngôn ngữ định kiểu để trình bày giao diện.</dd>
+          <dt>JavaScript</dt><dd>Ngôn ngữ lập trình chạy trên trình duyệt để tạo tương tác.</dd>
+        </dl>
+
+        <h3>Danh sách nhiều cấp</h3>
+        <ol>
+          <li>Danh sách cấp 1.1
+            <ul>
+              <li>Danh sách cấp 2.1</li>
+              <li>Danh sách cấp 2.2</li>
+            </ul>
+          </li>
+          <li>Danh sách cấp 1.2</li>
+          <li>Danh sách cấp 1.3</li>
+        </ol>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 4) Đường kẻ, liên kết, ticker -->
+    <h2>4) Đường kẻ ngang, liên kết, ticker (thay marquee)</h2>
+    <section class="section" aria-labelledby="sec-4">
+      <div id="sec-4">
+        <h3>Đường kẻ (CSS)</h3>
+        <div class="hr-demo" role="separator" aria-hidden="true"></div>
+
+        <h3>Liên kết &lt;a&gt;</h3>
+        <p><a href="https://www.uneti.edu.vn" target="_blank" rel="noopener noreferrer">Website UNETI</a></p>
+
+        <h3>Ticker (thay cho &lt;marquee&gt;)</h3>
+        <div class="ticker" aria-label="Dòng thông báo tự chạy">
+          <div class="ticker__track">Trường Đại học Kinh tế - Kỹ thuật Công nghiệp UNETI</div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 5) Bảng -->
+<h2>5) Bảng (Table)</h2>
+<section class="section" aria-labelledby="sec-5">
+  <div id="sec-5">
+
+    <div style="display:inline-block; border:4px solid #000; padding:3px; background:#fff; width:100%;">
+      <div style="border:2px solid #000;">
+        <table style="border-collapse:collapse; width:100%; font-size:14px; text-align:center;">
+          <caption style="caption-side: top; font-weight:bold; padding:8px;">Danh sách sinh viên lớp ĐH Tin10A1</caption>
+          <thead>
+            <tr style="background:#999; color:#000; font-weight:bold;">
+              <th>Số TT</th>
+              <th>Họ và tên</th>
+              <th>Lớp</th>
+              <th>Ngày sinh</th>
+              <th>Email</th>
+              <th>Điểm TB</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background:#fdfd96;">
+              <td>1</td>
+              <td>Nguyễn Thị A</td>
+              <td>ĐH Tin10A1</td>
+              <td>12/01/2004</td>
+              <td>a.nguyen@example.com</td>
+              <td>8.5</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Nguyễn Văn B</td>
+              <td style="background:green; color:#fff;">CĐ Tin26A1</td>
+              <td>05/05/2003</td>
+              <td>b.nguyen@example.com</td>
+              <td>7.8</td>
+            </tr>
+            <tr style="background:#fdfd96;">
+              <td>3</td>
+              <td>Trần Thị C</td>
+              <td>ĐH Tin10A1</td>
+              <td>20/09/2004</td>
+              <td>c.tran@example.com</td>
+              <td>9.2</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Lê Văn D</td>
+              <td>ĐH Tin10A1</td>
+              <td>15/02/2004</td>
+              <td>d.le@example.com</td>
+              <td>6.9</td>
+            </tr>
+            <tr style="background:#fdfd96;">
+              <td>5</td>
+              <td>Phạm Thị E</td>
+              <td>ĐH Tin10A1</td>
+              <td>01/11/2003</td>
+              <td>e.pham@example.com</td>
+              <td>8.0</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+</section>
+
+
+    <div class="rule"></div>
+
+    <!-- 6) Biểu mẫu -->
+    <h2>6) Biểu mẫu (Form)</h2>
+    <section class="section" aria-labelledby="sec-6">
+      <div id="sec-6">
+        <h3>Mẫu đăng nhập</h3>
+
+        <div class="auth-card">
+          <!-- LOGIN -->
+          <form id="form-login" method="post" action="#" autocomplete="on">
+            <div class="login-grid">
+              <label for="user">Tài Khoản:</label>
+              <input id="user" type="text" name="user" placeholder="Nhập tài khoản" required>
+
+              <label for="pass">Mật Khẩu:</label>
+              <input id="pass" type="password" name="pass" minlength="4" placeholder="Nhập mật khẩu" required>
+
+              <span class="forgot">Quên mật khẩu?</span>
+            </div>
+
+            <div class="form-actions center">
+              <button type="submit" id="btnLogin">Đăng Nhập</button>
+              <button type="button" id="btnShowRegister">Đăng Ký</button>
+            </div>
+          </form>
+
+          <!-- REGISTER -->
+          <form id="form-register" method="post" action="#" autocomplete="on" style="display:none;">
+            <div class="login-grid">
+              <label for="ruser">Tài Khoản:</label>
+              <input id="ruser" type="text" name="ruser" placeholder="Nhập tài khoản" required>
+
+              <label for="rpass">Mật Khẩu:</label>
+              <input id="rpass" type="password" name="rpass" minlength="4" placeholder="Nhập mật khẩu" required>
+
+              <label for="rpass2">Nhập Lại Mật Khẩu:</label>
+              <input id="rpass2" type="password" name="rpass2" minlength="4" placeholder="Nhập lại mật khẩu" required>
+            </div>
+
+            <div class="form-actions center">
+              <button type="submit" id="btnRegister">Đăng Ký</button>
+              <button type="button" id="btnBackLogin">Quay lại đăng nhập</button>
+            </div>
+          </form>
+        </div>
+
+        <script>
+          (function(){
+            const login  = document.getElementById('form-login');
+            const reg    = document.getElementById('form-register');
+            const showR  = document.getElementById('btnShowRegister');
+            const backL  = document.getElementById('btnBackLogin');
+            if (showR) showR.addEventListener('click', ()=>{ login.style.display='none'; reg.style.display='block'; });
+            if (backL) backL.addEventListener('click', ()=>{ reg.style.display='none'; login.style.display='block'; });
+          })();
+        </script>
+
+        <h3>Khảo sát thông tin</h3>
+        <form method="post" action="#" class="survey-form">
+          <div class="survey-grid">
+            <label for="fullname">Họ và tên:</label>
+            <input id="fullname" type="text" name="fullname" placeholder="Nhập họ và tên" required>
+
+            <label for="dob">Ngày sinh:</label>
+            <input id="dob" type="date" name="dob" required>
+
+            <label>Nhập vào giới tính:</label>
+            <div class="inline-options">
+              Nam: <input type="radio" id="nam" name="gioitinh" value="Nam">
+              &nbsp;&nbsp;&nbsp;
+              Nữ: <input type="radio" id="nu" name="gioitinh" value="Nữ">
+            </div>
+
+            <label for="quequan">Quê quán:</label>
+            <div>
+              <select id="quequan" name="quequan">
+                <option value="namdinh" selected>Nam Định</option>
+                <option value="hanoi">Hà Nội</option>
+                <option value="haiphong">Hải Phòng</option>
+                <option value="ninhbinh">Ninh Bình</option>
+                <option value="thaibinh">Thái Bình</option>
+                <option value="danang">Đà Nẵng</option>
+                <option value="hue">Huế</option>
+                <option value="hcm">TP Hồ Chí Minh</option>
+              </select>
+              <br><br>
+              <input type="text" id="otherProvince" name="otherProvince" placeholder="Nhập nơi khác nếu không có trong danh sách">
+            </div>
+
+            <label>Sở thích:</label>
+            <div class="hobbies">
+              <div><input type="checkbox" id="music" value="music"><label for="music">Nghe nhạc</label></div>
+              <div><input type="checkbox" id="movie" value="movie"><label for="movie">Xem phim</label></div>
+              <div><input type="checkbox" id="sport" value="sport"><label for="sport">Thể thao</label></div>
+              <div><input type="checkbox" id="travel" value="travel"><label for="travel">Du lịch</label></div>
+              <div><input type="checkbox" id="read" value="read"><label for="read">Đọc sách</label></div>
+              <div><input type="checkbox" id="game" value="game"><label for="game">Chơi game</label></div>
+              <div><input type="checkbox" id="cook" value="cook"><label for="cook">Nấu ăn</label></div>
+              <div><input type="checkbox" id="code" value="code"><label for="code">Lập trình</label></div>
+              <div><input type="checkbox" id="art" value="art"><label for="art">Vẽ/Thiết kế</label></div>
+              <div><input type="checkbox" id="photo" value="photography"><label for="photo">Chụp ảnh</label></div>
+              <div><input type="checkbox" id="dance" value="dance"><label for="dance">Nhảy</label></div>
+              <div><input type="checkbox" id="fitness" value="fitness"><label for="fitness">Gym</label></div>
+              <br>
+              <input type="text" id="hobbyOther" name="hobbyOther" placeholder="Sở thích khác...">
+            </div>
+
+            <label for="skills">Kỹ năng:</label>
+            <div>
+              <select id="skills" size="6" multiple>
+                <option selected>HTML</option>
+                <option>CSS</option>
+                <option selected>JavaScript</option>
+                <option>SQL</option>
+                <option>Python</option>
+                <option>Java</option>
+                <option>C++</option>
+                <option>Git</option>
+                <option>Figma</option>
+              </select>
+              <br><br>
+              <input type="text" id="skillOther" name="skillOther" placeholder="Kỹ năng khác...">
+            </div>
+
+            <label for="feedback">Ý kiến khác:</label>
+            <textarea id="feedback" name="feedback" rows="4" cols="40" placeholder="Hãy chia sẻ ý kiến của bạn..."></textarea>
+          </div>
+
+          <div class="survey-actions">
+            <button type="submit">Gửi khảo sát</button>
+            <button type="reset">Làm lại</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 7) CSS Inline & Internal -->
+    <h2>7) CSS Inline &amp; Internal</h2>
+    <section class="section" aria-labelledby="sec-7">
+      <div id="sec-7">
+        <p style="color:blue; font-style:italic; text-align:center;">Đoạn văn dùng inline style</p>
+        <h3 class="demo-green">Tiêu đề được CSS nội bộ (internal) đổi màu xanh</h3>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 8) CSS External -->
+    <h2>8) CSS External</h2>
+    <section class="section" aria-labelledby="sec-8">
+      <div id="sec-8">
+        <p>File <code>sheet1.css</code> đã được tạo và liên kết ở phần &lt;head&gt; </p>
+        <pre class="small">/* sheet1.css */
+h2 { color: blue; font-style: italic; }
+p  { text-align: justify; text-indent: 5pt; font: 10pt/15pt "Myriad Roman","Verdana",sans-serif; }</pre>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 9) Class & ID -->
+    <h2>9) Class &amp; ID</h2>
+    <section class="section" aria-labelledby="sec-9">
+      <div id="sec-9">
+        <style>.tn{color:#e60000}.xh{color:#0057d9}#hoa{color:#cc00cc}</style>
+        <p>Class (nhóm):</p>
+        <ul><li class="tn">Môn Toán</li><li class="tn">Môn Lý</li><li class="tn">Môn Hóa</li><li class="xh">Môn Văn</li><li class="xh">Môn Lịch Sử</li></ul>
+        <p>ID (duy nhất):</p>
+        <ul><li id="hoa">Môn Hóa</li></ul>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 10) Span & Div -->
+    <h2>10) Span &amp; Div</h2>
+    <section class="section" aria-labelledby="sec-10">
+      <div id="sec-10">
+        <p>Không có gì quý hơn <span style="font-weight:700; color:blue">độc lập</span>, <span style="font-weight:700; color:blue">tự do</span>.</p>
+        <div style="color:red"><ul><li>Môn Toán</li><li>Môn Lý</li></ul></div>
+        <div style="color:#0057d9"><ul><li>Môn Văn</li><li>Môn Lịch Sử</li></ul></div>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 11) Typography & List-style -->
+    <h2>11) Thuộc tính chữ &amp; list-style</h2>
+    <section class="section" aria-labelledby="sec-11">
+      <div id="sec-11">
+        <p style="font-style:italic">Italic</p>
+        <p style="font-weight:bold">Bold</p>
+        <p style="font-size:20px">Font-size: 20px</p>
+        <p style="color:#ff0000">Color: #ff0000</p>
+        <p style="background:#f2f3f5">Background</p>
+        <p style="word-spacing:10px">Word-spacing: 10px</p>
+        <p style="letter-spacing:4px">Letter-spacing: 4px</p>
+        <p style="text-align:center">Text-align: center</p>
+        <p style="text-transform:uppercase">text-transform: uppercase</p>
+        <ul class="ls-circle"><li>circle</li></ul>
+        <ul class="ls-disc"><li>disc</li></ul>
+        <ul class="ls-square"><li>square</li></ul>
+        <ul class="ls-roman"><li>upper-roman</li></ul>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 12) Background -->
+    <h2>12) Ảnh nền &amp; repeat</h2>
+    <section class="section" aria-labelledby="sec-12">
+      <div id="sec-12">
+        <div class="bg-demo" aria-label="Nền repeat-x minh hoạ"></div>
+        <div class="caption">
+          repeat-x: lặp theo chiều ngang.
+          <code>no-repeat</code>, <code>repeat-y</code>, <code>background-size: cover</code>.
+        </div>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 13) Trạng thái liên kết -->
+    <h2>13) Trạng thái liên kết</h2>
+    <section class="section" aria-labelledby="sec-13">
+      <div id="sec-13">
+        <a href="https://www.w3.org/">W3C</a> • <a href="https://developer.mozilla.org/">MDN</a>
+      </div>
+    </section>
+
+    <div class="rule"></div>
+
+    <!-- 14) Tổng kết -->
+    <h2>14) Tổng kết</h2>
+    <section class="section" aria-labelledby="sec-14">
+      <div id="sec-14">
+        <ul>
+          <li>HTML cơ bản</li><li>Bảng, Form</li><li>CSS Inline, Internal, External</li>
+          <li>Class, ID, Span, Div</li><li>List-style, Background, Link</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Watermark chìm xác nhận chủ quyền -->
+  <footer class="watermark">© 2025 Lê Văn Thiên — All rights reserved</footer>
+</body>
+</html>

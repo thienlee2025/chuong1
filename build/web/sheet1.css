@@ -1,0 +1,12 @@
+/* sheet1.css - ví dụ external stylesheet */
+
+h2 {
+  color: blue;
+  font-style: italic;
+}
+
+p {
+  text-align: justify;
+  text-indent: 5pt;
+  font: 10pt/15pt "Myriad Roman", "Verdana", sans-serif;
+}
